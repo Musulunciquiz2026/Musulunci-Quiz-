@@ -1,0 +1,18 @@
+{
+  "name": "Musulunci Quiz",
+  "short_name": "Musulunci Quiz",
+  "description": "Koyon ilimin Musulunci ta tambayoyi cikin Hausa, Larabci da Turanci.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7faf7",
+  "theme_color": "#126b45",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
