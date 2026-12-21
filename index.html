@@ -1,1 +1,88 @@
-<script src="app.js?v=100"></script>
+<!doctype html>
+<html lang="ha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b45">
+  <meta name="description" content="Musulunci Quiz — koyon ilimin Musulunci ta tambayoyi cikin Hausa, Larabci da Turanci.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Musulunci Quiz</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Musulunci Quiz home">
+      <span class="brand-mark">م</span>
+      <span>Musulunci <b>Quiz</b></span>
+    </a>
+    <label class="language-label" for="language">Harshe / Language</label>
+    <select id="language" aria-label="Choose language">
+      <option value="ha">Hausa</option>
+      <option value="ar">العربية</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+
+  <main class="container">
+    <section id="home-screen" class="screen">
+      <div class="hero">
+        <div class="crescent" aria-hidden="true">☾</div>
+        <p class="eyebrow" id="welcome-eyebrow">ILIMI TA HANYAR TAMBAYA</p>
+        <h1 id="welcome-title">Barka da zuwa Musulunci Quiz</h1>
+        <p id="welcome-copy">Gwada iliminka, ka koyi sabbin abubuwa, ka kuma inganta fahimtarka ta hanyar tambayoyi.</p>
+        <button id="start-button" class="button button-light">Fara wasa</button>
+      </div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" id="choose-eyebrow">KA ZABI RUKUNI</p>
+          <h2 id="categories-title">Rukunin ilimi</h2>
+        </div>
+        <span class="pill" id="question-count">100 tambayoyi</span>
+      </div>
+      <div id="category-grid" class="category-grid"></div>
+      <aside class="notice">
+        <strong id="note-title">Lura</strong>
+        <p id="note-copy">Tambayoyin ilimi ne na koyo. A tabbatar malamai sun duba su kafin amfani da su wajen koyarwa a hukumance.</p>
+      </aside>
+    </section>
+
+    <section id="quiz-screen" class="screen hidden" aria-live="polite">
+      <div class="quiz-top">
+        <button id="back-button" class="text-button">← <span id="back-label">Komawa</span></button>
+        <span id="quiz-category" class="pill"></span>
+      </div>
+      <div class="progress-row">
+        <span id="question-number"></span>
+        <span id="score-label"></span>
+      </div>
+      <div class="progress-track"><div id="progress-fill"></div></div>
+      <article class="question-card">
+        <p class="eyebrow" id="question-eyebrow">TAMBAYA</p>
+        <h2 id="question-text"></h2>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback hidden" role="status"></div>
+        <button id="next-button" class="button button-primary hidden">Tambaya ta gaba</button>
+      </article>
+    </section>
+
+    <section id="result-screen" class="screen hidden">
+      <div class="result-card">
+        <div class="result-icon">🏆</div>
+        <p class="eyebrow" id="result-eyebrow">AN KAMMALA</p>
+        <h1 id="result-title">Madalla!</h1>
+        <p id="result-copy"></p>
+        <div class="score-circle"><strong id="final-score">0/0</strong><span id="points-label">Maki</span></div>
+        <p id="result-message"></p>
+        <button id="retry-button" class="button button-primary">Sake gwadawa</button>
+        <button id="home-button" class="button button-outline">Komawa gida</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Musulunci Quiz</span>
+    <span id="footer-caption">Koyo • Gwaji • Ci gaba</span>
+  </footer>
+  <script src="app.js?v=100"></script>
+</body>
+</html>
