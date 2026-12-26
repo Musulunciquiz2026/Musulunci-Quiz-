@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musulunci Quiz — Admin</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, Arial, sans-serif; }
+    body { margin: 0; padding: 18px; background: #f4f7f5; color: #17231d; }
+    main { max-width: 900px; margin: auto; }
+    section { background: white; padding: 18px; border-radius: 14px; margin: 14px 0; box-shadow: 0 2px 10px #0000000c; }
+    h1 { font-size: 1.45rem; margin: 0 0 6px; } h2 { font-size: 1.1rem; margin-top: 0; }
+    input, button { box-sizing: border-box; width: 100%; padding: 12px; margin: 7px 0; border-radius: 9px; font: inherit; }
+    input { border: 1px solid #bdc9c1; } button { border: 0; background: #176b45; color: white; font-weight: 650; }
+    button.secondary { background: #45564c; } button:disabled { opacity: .55; }
+    .muted { color: #607066; font-size: .92rem; } .status { padding: 10px; background: #edf5ef; border-radius: 8px; white-space: pre-wrap; }
+    .record { border: 1px solid #dce5df; border-radius: 10px; padding: 12px; margin: 10px 0; overflow-wrap: anywhere; }
+    .record strong { display: block; margin-bottom: 5px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <section>
+    <h1>Musulunci Quiz — Admin</h1>
+    <p class="muted">Shafin duba tambayoyin da ke cikin teburin quiz_questions.</p>
+  </section>
+
+  <section id="login-box">
+    <h2>Shiga Admin</h2>
+    <input id="email" type="email" autocomplete="username" placeholder="Email">
+    <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+    <button id="login-button">Shiga</button>
+    <p id="login-status" class="status" role="status">Shigar da email da password na asusun Admin.</p>
+  </section>
+
+  <section id="admin-box" class="hidden">
+    <h2>Gudanar da tambayoyi</h2>
+    <p id="count" class="status">Ana duba bayanai...</p>
+    <button id="refresh-button" class="secondary">Sake duba bayanai</button>
+    <div id="records"></div>
+    <p class="muted">Wannan sigar tana nuna bayanan da ke Supabase ne kawai. Ba ta yin gyara ko gogewa, domin a fara tabbatar da tsaron izinin teburin.</p>
+    <button id="logout-button" class="secondary">Fita</button>
+  </section>
+</main>
+<script>
+(() => {
+  const SUPABASE_URL = "https://bucjshkhjbwwjsmkscvh.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_jlTpL4QOUhiaFmCHGjCA2g_dBlJXkTw";
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const $ = id => document.getElementById(id);
+
+  async function showAdmin() {
+    const { data: userData, error: userError } = await client.auth.getUser();
+    if (userError || !userData.user) {
+      $("login-status").textContent = "Ba a tabbatar da shiga ba. Sake shigar da bayananka.";
+      return;
+    }
+    const { data: allowed, error: roleError } = await client.rpc("is_admin");
+    if (roleError || allowed !== true) {
+      $("login-status").textContent = "Ba a tabbatar da izinin Admin ba. Duba asusun Admin da RLS a Supabase.";
+      await client.auth.signOut();
+      return;
+    }
+    $("login-box").classList.add("hidden");
+    $("admin-box").classList.remove("hidden");
+    await loadQuestions();
+  }
+
+  async function loadQuestions() {
+    $("count").textContent = "Ana karanta quiz_questions...";
+    $("records").replaceChildren();
+    const { data, error } = await client
+      .from("quiz_questions")
+      .select("id,category,language,question,question_ar,question_en,option_a,option_b,option_c,option_d,correct_answer,explanation")
+      .order("id", { ascending: true })
+      .limit(100);
+    if (error) {
+      $("count").textContent = "An kasa karanta bayanai: " + error.message;
+      return;
+    }
+    $("count").textContent = "An samu " + data.length + " tambayoyi a quiz_questions.";
+    if (!data.length) {
+      $("records").textContent = "Babu bayanai da aka dawo da su.";
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    data.forEach((item, index) => {
+      const card = document.createElement("article");
+      card.className = "record";
+      const title = document.createElement("strong");
+      title.textContent = (index + 1) + ". " + (item.question || item.question_en || item.question_ar || "(Ba a rubuta tambaya ba)");
+      card.appendChild(title);
+      const meta = document.createElement("div");
+      meta.className = "muted";
+      meta.textContent = "Category: " + (item.category ?? "—") + " | Language: " + (item.language ?? "—") + " | ID: " + item.id;
+      card.appendChild(meta);
+      frag.appendChild(card);
+    });
+    $("records").appendChild(frag);
+  }
+
+  $("login-button").addEventListener("click", async () => {
+    $("login-status").textContent = "Ana shiga...";
+    const { error } = await client.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
+    if (error) {
+      $("login-status").textContent = "An kasa shiga: " + error.message;
+      return;
+    }
+    await showAdmin();
+  });
+  $("refresh-button").addEventListener("click", loadQuestions);
+  $("logout-button").addEventListener("click", async () => {
+    await client.auth.signOut();
+    $("admin-box").classList.add("hidden");
+    $("login-box").classList.remove("hidden");
+    $("login-status").textContent = "An fita daga Admin.";
+  });
+  client.auth.getSession().then(({ data }) => {
+    if (data.session) showAdmin();
+  });
+})();
+</script>
+</body>
+</html>
