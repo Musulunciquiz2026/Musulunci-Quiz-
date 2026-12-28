@@ -169,6 +169,13 @@ let lang="ha", selectedCategory=0, currentQuestions=[], currentIndex=0, score=0,
   </article>
   <div style="margin-top:12px;padding:15px;border:1px solid #b9d2bf;border-radius:15px;background:#eaf4ed;color:#173529;text-align:center;font-size:14px">© 2026 Bashir Assalafy. Duk haƙƙoƙin mallaka.<br><span style="color:#0b593b;font-weight:700">An gina ta da niyyar neman yardar Allah.</span></div>`;
   main.appendChild(section);
+  // Show the same creator profile at the bottom of the home screen as well.
+  const homeProfile=section.cloneNode(true);
+  homeProfile.id="creator-home-section";
+  homeProfile.className="creator-home-section";
+  const backButton=homeProfile.querySelector("#creator-back");
+  if(backButton)backButton.remove();
+  home.appendChild(homeProfile);
   $("creator-back").addEventListener("click",()=>showScreen("home-screen"));
  }
 }
