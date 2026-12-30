@@ -15,30 +15,50 @@
   const status = (id, msg) => { const el = $(id); if (el) el.textContent = msg; };
   const button = (label, id, cls='mqh-btn') => `<button type="button" id="${id}" class="${cls}">${esc(label)}</button>`;
   const style = `
-    #mq-community{margin:16px 0;padding:16px;border:1px solid #d9e5d8;border-radius:22px;background:linear-gradient(145deg,#fffdf5,#f5faf5 55%,#edf5ee);color:#18352a;position:relative;z-index:1;overflow:hidden;box-shadow:0 12px 32px #173d2512}
-    #mq-community:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 12px 12px,#c49a45 1px,transparent 1.7px),radial-gradient(circle at 36px 36px,#1d704b 1px,transparent 1.7px);background-size:48px 48px}
-    #mq-community>*{position:relative}#mq-community>h3{font-size:21px;letter-spacing:.2px;margin:4px 0 6px;color:#084b32}#mq-community>p{line-height:1.5;color:#536b5c}
-    .mqh-btn{border:0;border-radius:13px;padding:11px 15px;min-height:44px;background:linear-gradient(135deg,#126b45,#0d5739);color:#fff;font:650 14px system-ui;cursor:pointer;margin:4px 4px 4px 0;box-shadow:0 3px 8px #155b3b20}
-    .mqh-alt{background:#e7f1ea;color:#155b3b;box-shadow:none}.mqh-danger{background:#8d3028;color:#fff}
-    .mqh-input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd9cf;border-radius:13px;font:inherit;margin:5px 0;background:#fff;color:#18352a}
-    .mqh-file-pick{display:block;width:100%;min-height:48px;padding:10px;border:2px dashed #8eaa98;border-radius:12px;background:#f7fbf8;color:#18352a;font:inherit;margin:8px 0;box-sizing:border-box}
-    .mqh-file-name{font-size:13px;color:#365b46;overflow-wrap:anywhere;margin:6px 0}
-    .mqh-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mqh-row>*{flex:1;min-width:130px}
-    .mqh-panel{border:1px solid #dce8df;border-radius:17px;padding:13px;margin:12px 0;background:#ffffffdf;backdrop-filter:blur(4px)}
-    #mqh-group-feed{max-height:620px;overflow-y:auto;padding:12px;border:1px solid #e4eadb;border-radius:18px;background-color:#f4f5e9;background-image:radial-gradient(circle at 20% 20%,#d9c58a55 0 2px,transparent 3px),radial-gradient(circle at 80% 70%,#a9c5a655 0 2px,transparent 3px),linear-gradient(135deg,#f7f5e9,#eef5ec);background-size:38px 38px,54px 54px,auto;scroll-behavior:smooth}
-    .mqh-msg{max-width:88%;border:1px solid #e2e9df;border-radius:17px 17px 17px 5px;padding:11px 12px;margin:10px auto 10px 0;background:#fff;overflow-wrap:anywhere;box-shadow:0 3px 10px #18352a0d}
-    .mqh-msg.mqh-own{margin:10px 0 10px auto;border-radius:17px 17px 5px 17px;background:#e6f4e8;border-color:#c9e1cc}
-    .mqh-meta{font-size:12px;color:#64766b;margin-bottom:6px}.mqh-status{font-size:13px;color:#365b46;white-space:pre-wrap;margin:7px 0}
-    .mqh-audio{display:block;width:100%;max-width:360px;margin-top:8px}.mqh-file{display:block;margin-top:9px;padding:11px;border:1px solid #d7e4d8;border-radius:12px;background:#f8fbf7;color:#145b3b;text-decoration:none;font-weight:650;overflow-wrap:anywhere}
-    .mqh-image-preview{display:block;width:100%;max-width:340px;max-height:280px;object-fit:contain;border-radius:12px;margin-top:9px;background:#eef3ee}
-    .mqh-tabs{display:flex;gap:6px;flex-wrap:wrap}.mqh-tabs button{flex:1}
-    .mqh-profile{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid #dce8df;border-radius:16px;background:#f7fbf8;margin:12px 0}
+    #mq-community{margin:18px 0 26px;border:1px solid #d8e5db;border-radius:24px;background:#f5f8f4;color:#17382a;position:relative;z-index:1;overflow:hidden;box-shadow:0 16px 42px rgba(17,65,42,.10)}
+    #mq-community:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(circle at 14px 14px,#c49a45 1px,transparent 1.8px),radial-gradient(circle at 38px 38px,#1d704b 1px,transparent 1.8px);background-size:52px 52px}
+    #mq-community>*{position:relative}
+    #mq-community>h3{font-size:20px;margin:0;padding:18px 18px 4px;color:#0a5035}
+    #mq-community>p{margin:0;padding:0 18px 14px;color:#64766b;font-size:13px}
+    .mqh-profile{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid #e4ebe5;border-bottom:1px solid #e4ebe5;background:#fff}
+    .mqh-profile-actions{flex:1;min-width:0}.mqh-profile-actions input{max-width:100%;font-size:13px}
     .mqh-avatar{width:44px;height:44px;min-width:44px;border-radius:50%;object-fit:cover;background:#dcebe0;color:#155b3b;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;overflow:hidden}
     .mqh-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-    .mqh-msg-head{display:flex;gap:9px;align-items:center;margin-bottom:8px}.mqh-msg-head .mqh-avatar{width:38px;height:38px;min-width:38px;font-size:14px}
-    .mqh-msg-author{font-weight:750;color:#174b34}.mqh-msg-time{font-size:11px;color:#748278;margin-top:2px}
-    .mqh-profile-actions{flex:1;min-width:0}.mqh-profile-actions input{max-width:100%;font-size:13px}
-    @media(max-width:480px){#mq-community{padding:11px;border-radius:17px}.mqh-profile{align-items:flex-start}.mqh-profile-actions{width:100%}.mqh-msg{max-width:95%}}
+    .mqh-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px 14px;background:#fff;border-bottom:1px solid #e4ebe5}
+    .mqh-tabs button{margin:0;min-height:46px;border-radius:14px;font-size:14px}
+    .mqh-btn{border:0;border-radius:13px;padding:11px 15px;min-height:44px;background:#08734a;color:#fff;font:700 14px system-ui;cursor:pointer;box-shadow:0 3px 9px rgba(10,83,52,.13)}
+    .mqh-btn:active{transform:scale(.98)}.mqh-alt{background:#e8f2eb;color:#155b3b;box-shadow:none}.mqh-danger{background:#a23830;color:#fff}
+    .mqh-panel{border:0;border-radius:0;padding:0;margin:0;background:transparent}
+    #mqh-group-area{background:#edf4ed}#mqh-group-content{display:flex;flex-direction:column;min-height:560px}
+    .mqh-chat-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:linear-gradient(120deg,#075b3c,#0b774d);color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.10)}
+    .mqh-chat-symbol{width:43px;height:43px;min-width:43px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.16);font-size:21px}
+    .mqh-chat-title{font-weight:800;font-size:17px;line-height:1.2}.mqh-chat-subtitle{font-size:11px;color:rgba(255,255,255,.78);margin-top:3px}
+    .mqh-chat-head .mqh-refresh{margin-left:auto;flex:0 0 auto;width:42px;padding:0;font-size:19px}
+    #mqh-announcements{padding:0 12px}#mqh-announcements:empty{display:none}
+    .mqh-announcement{margin:10px auto 0;max-width:95%;padding:10px 13px;border:1px solid #e7d9a8;border-radius:13px;background:#fff9e9;color:#5c4b20;font-size:13px;line-height:1.45}
+    #mqh-group-feed{height:min(58vh,620px);min-height:360px;overflow-y:auto;overscroll-behavior:contain;padding:15px 12px 20px;border:0;border-radius:0;background-color:#f0f3e9;background-image:radial-gradient(circle at 18% 18%,rgba(195,168,91,.16) 0 2px,transparent 3px),radial-gradient(circle at 78% 65%,rgba(38,117,75,.10) 0 2px,transparent 3px),linear-gradient(135deg,#f4f5ec,#eaf2e9);background-size:42px 42px,58px 58px,auto;scroll-behavior:smooth}
+    .mqh-msg{width:fit-content;max-width:min(82%,520px);border:1px solid #e1e9e2;border-radius:18px 18px 18px 5px;padding:10px 12px;margin:8px auto 8px 0;background:#fff;overflow-wrap:anywhere;box-shadow:0 2px 7px rgba(27,55,39,.07)}
+    .mqh-msg.mqh-own{margin:8px 0 8px auto;border-radius:18px 18px 5px 18px;background:#dff2df;border-color:#c6e3c8}
+    .mqh-meta{font-size:11px;color:#738277;margin:4px 0 6px}.mqh-msg-head{display:flex;gap:8px;align-items:center;margin-bottom:7px}
+    .mqh-msg-head .mqh-avatar{width:32px;height:32px;min-width:32px;font-size:12px}.mqh-msg-author{font-weight:800;color:#174b34;font-size:13px}.mqh-msg-time{font-size:10px;color:#75847a;margin-top:2px}
+    .mqh-msg-body{white-space:pre-wrap;line-height:1.48;font-size:14px;color:#20382b}
+    .mqh-image-preview{display:block;width:auto;max-width:min(100%,310px);max-height:340px;object-fit:contain;border-radius:12px;margin-top:9px;background:#e9eee9}
+    .mqh-file{display:flex;align-items:center;gap:10px;margin-top:9px;padding:12px;border:1px solid #d6e3d8;border-radius:13px;background:#f8fbf8;color:#145b3b;text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+    .mqh-file-icon{width:38px;height:42px;min-width:38px;display:grid;place-items:center;border-radius:9px;background:#e7f0e8;font-size:20px}
+    .mqh-file-details{min-width:0}.mqh-file-name{display:block;overflow-wrap:anywhere}.mqh-file-size{display:block;color:#718075;font-size:11px;font-weight:500;margin-top:3px}
+    .mqh-audio{display:block;width:100%;max-width:320px;margin-top:8px}
+    .mqh-chat-compose{padding:11px 12px 13px;background:#fff;border-top:1px solid #dce7df;box-shadow:0 -4px 15px rgba(20,58,38,.04)}
+    .mqh-compose-line{display:flex;align-items:flex-end;gap:8px}.mqh-compose-box{flex:1;min-width:0;display:flex;align-items:flex-end;padding:5px 10px;border:1px solid #d5e1d8;border-radius:22px;background:#f6f8f6}
+    #mqh-group-text{display:block;flex:1;min-width:0;max-height:110px;min-height:42px;resize:vertical;border:0;outline:0;background:transparent;padding:8px 3px;color:#18352a;font:14px/1.4 system-ui}
+    .mqh-compose-icon{border:0;background:transparent;color:#52705d;min-width:38px;min-height:40px;font-size:20px;cursor:pointer}
+    .mqh-send{width:48px;height:48px;min-width:48px;border:0;border-radius:50%;background:#08734a;color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+    .mqh-tool-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.mqh-tool-row .mqh-btn{min-height:36px;padding:7px 11px;font-size:12px}
+    .mqh-file-pick{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important}
+    .mqh-file-name{font-size:11px;color:#5c7163;overflow-wrap:anywhere;flex:1;min-width:100px}.mqh-status{font-size:12px;color:#365b46;white-space:pre-wrap;margin:7px 2px 0}
+    .mqh-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#mqh-inbox-area{padding:14px;background:#f4f8f4}
+    #mqh-inbox-audio-list{display:flex;flex-direction:column;gap:9px}#mqh-inbox-area .mqh-msg{width:min(100%,520px);max-width:100%;margin:0}
+    #mqh-moderation{padding:12px;margin:10px;border:1px solid #dce8df;border-radius:15px;background:#fff}
+    @media(max-width:560px){#mq-community{margin:12px -2px 22px;border-radius:19px}#mq-community>h3{padding:15px 14px 3px}#mq-community>p{padding:0 14px 12px}.mqh-profile{padding:10px 12px}#mqh-group-content{min-height:0}#mqh-group-feed{height:56vh;min-height:310px;padding:12px 9px 18px}.mqh-msg{max-width:88%;padding:9px 10px}.mqh-chat-compose{padding:9px 9px 11px}.mqh-tool-row{gap:5px}}
   `;
   function addStyle(){ if ($('mq-community-style')) return; const s=document.createElement('style');s.id='mq-community-style';s.textContent=style;document.head.appendChild(s); }
   async function currentUser(){ const {data,error}=await client.auth.getUser(); if(error) throw error; user=data.user; return user; }
@@ -103,13 +123,12 @@
       <div class="mqh-tabs">${button('Inbox Voice','mqh-tab-inbox','mqh-btn mqh-alt')}${button('Islam Group','mqh-tab-group','mqh-btn')}</div>
       <div id="mqh-inbox-area" class="mqh-panel"><h3>Saƙon murya a Inbox</h3><p>Wannan tattaunawar sirri ce tsakaninka da Admin.</p><div id="mqh-inbox-audio-list">Ana ɗauko saƙonni...</div><div class="mqh-row">${button('Fara ɗaukar murya','mqh-inbox-record')}${button('Tsaya','mqh-inbox-stop','mqh-btn mqh-alt')}</div><div id="mqh-inbox-audio-status" class="mqh-status"></div></div>
       <div id="mqh-group-area" class="mqh-panel" hidden><div id="mqh-group-gate">Ana duba izinin shiga Group...</div><div id="mqh-group-content" hidden>
-        <h3>Islam Group</h3><div id="mqh-announcements"></div><div class="mqh-row">${button('Sabunta saƙonni','mqh-group-refresh','mqh-btn mqh-alt')}</div>
+        <div class="mqh-chat-head"><div class="mqh-chat-symbol" aria-hidden="true">☪</div><div><div class="mqh-chat-title">Islam Group</div><div class="mqh-chat-subtitle">Tattaunawar mambobi • Musulunci Quiz</div></div>${button('↻','mqh-group-refresh','mqh-btn mqh-refresh')}</div>
+        <div id="mqh-announcements"></div>
         <div id="mqh-group-feed" aria-live="polite">Ana ɗauko saƙonni...</div>
-        <label for="mqh-group-text">Rubuta saƙo</label><textarea id="mqh-group-text" class="mqh-input" maxlength="2000" rows="3" placeholder="Rubuta saƙonka cikin ladabi..."></textarea>
-        <div class="mqh-row">${button('Aika saƙo','mqh-group-send')}${button('Fara ɗaukar murya','mqh-group-record','mqh-btn mqh-alt')}${button('Tsaya','mqh-group-stop','mqh-btn mqh-alt')}</div>
-        <label for="mqh-group-file">Aika fayil (PDF, hoto ko takarda; iyakar 10MB)</label><input id="mqh-group-file" class="mqh-file-pick" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,application/pdf,image/*,text/plain,application/msword,application/vnd.openxmlformats-officedocument.*"><div id="mqh-file-name" class="mqh-file-name" aria-live="polite">Ba a zaɓi fayil ba tukuna.</div>
-        <button id="mqh-group-upload" class="mqh-btn mqh-alt" type="button">Aika fayil</button><div id="mqh-group-status" class="mqh-status"></div>
-        <div id="mqh-moderation" hidden class="mqh-panel"><h3>Kula da Group</h3><button id="mqh-reports-refresh" class="mqh-btn mqh-alt" type="button">Duba rahotanni</button><div id="mqh-reports"></div></div>
+        <div class="mqh-chat-compose"><div class="mqh-compose-line"><div class="mqh-compose-box"><label class="mqh-compose-icon" for="mqh-group-file" title="Haɗa hoto ko fayil">＋</label><textarea id="mqh-group-text" maxlength="2000" rows="1" aria-label="Rubuta saƙo" placeholder="Rubuta saƙo..."></textarea><button id="mqh-group-record" class="mqh-compose-icon" type="button" title="Fara ɗaukar murya" aria-label="Fara ɗaukar murya">🎙</button></div><button id="mqh-group-send" class="mqh-send" type="button" aria-label="Aika saƙo" title="Aika saƙo">➤</button></div>
+          <div class="mqh-tool-row"><input id="mqh-group-file" class="mqh-file-pick" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,application/pdf,image/*,text/plain,application/msword,application/vnd.openxmlformats-officedocument.*"><span id="mqh-file-name" class="mqh-file-name" aria-live="polite">Ba a zaɓi fayil ba tukuna.</span>${button('Aika fayil','mqh-group-upload','mqh-btn mqh-alt')}${button('Tsaya murya','mqh-group-stop','mqh-btn mqh-alt')}</div><div id="mqh-group-status" class="mqh-status" aria-live="polite"></div>
+        </div><div id="mqh-moderation" hidden class="mqh-panel"><h3>Kula da Group</h3><button id="mqh-reports-refresh" class="mqh-btn mqh-alt" type="button">Duba rahotanni</button><div id="mqh-reports"></div></div>
       </div></div>`;
     host.insertAdjacentElement('afterend',section);
     $('mqh-tab-inbox').onclick=()=>{$('mqh-inbox-area').hidden=false;$('mqh-group-area').hidden=true;loadInboxVoice();};
@@ -119,7 +138,8 @@
     $('mqh-group-file').addEventListener('change',()=>{const f=$('mqh-group-file').files?.[0];$('mqh-file-name').textContent=f?`An zaɓa: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`:'Ba a zaɓi fayil ba tukuna.';status('mqh-group-status',f?'An karɓi zaɓin fayil. Danna Aika fayil.':'');});
     $('mqh-avatar-file').addEventListener('change',()=>{const f=$('mqh-avatar-file').files?.[0];if(f)status('mqh-profile-status',`An zaɓi hoto: ${f.name}. Danna Ajiye / Canza hoto.`);});
     $('mqh-avatar-save').onclick=saveAvatar;
-    $('mqh-group-refresh').onclick=loadGroup;$('mqh-group-send').onclick=sendGroupText;$('mqh-group-record').onclick=()=>startRecording(sendGroupVoice,'mqh-group-status');$('mqh-group-stop').onclick=()=>stopRecording('mqh-group-status');$('mqh-group-upload').onclick=sendGroupFile;$('mqh-reports-refresh').onclick=loadReports;
+    $('mqh-group-refresh').onclick=loadGroup;$('mqh-group-send').onclick=sendGroupText;
+    $('mqh-group-text').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGroupText();}});$('mqh-group-record').onclick=()=>startRecording(sendGroupVoice,'mqh-group-status');$('mqh-group-stop').onclick=()=>stopRecording('mqh-group-status');$('mqh-group-upload').onclick=sendGroupFile;$('mqh-reports-refresh').onclick=loadReports;
     loadMyProfile();loadInboxVoice();
   }
   async function saveAvatar(){
@@ -152,7 +172,7 @@
     catch(e){gate.textContent='Ba a iya buɗe Group ba: '+e.message;}finally{groupBusy=false;}
   }
   async function joinGroup(){status('mqh-group-gate','Ana shiga Group...');const {error}=await client.from('group_members').insert({user_id:user.id,status:'active'});if(error){status('mqh-group-gate','Ba a shiga ba: '+error.message);return;}await loadGroup();}
-  async function loadAnnouncements(){const box=$('mqh-announcements');const {data,error}=await client.from('group_announcements').select('id,title,body,created_at').order('created_at',{ascending:false}).limit(10);if(error){box.textContent='Ba a iya ɗauko sanarwa ba: '+error.message;return;}box.innerHTML=data?.length?data.map(a=>`<article class="mqh-msg"><strong>${esc(a.title)}</strong><div class="mqh-meta">Sanarwa · ${esc(stamp(a.created_at))}</div><div>${esc(a.body)}</div></article>`).join(''):'<p class="mqh-meta">Babu sanarwa tukuna.</p>';}
+  async function loadAnnouncements(){const box=$('mqh-announcements');const {data,error}=await client.from('group_announcements').select('id,title,body,created_at').order('created_at',{ascending:false}).limit(10);if(error){box.textContent='Ba a iya ɗauko sanarwa ba: '+error.message;return;}box.innerHTML=data?.length?data.map(a=>`<article class="mqh-announcement"><strong>📢 ${esc(a.title)}</strong><div class="mqh-meta">Sanarwa · ${esc(stamp(a.created_at))}</div><div>${esc(a.body)}</div></article>`).join(''):'';}
   async function loadGroupMessages(){
     const box=$('mqh-group-feed');box.textContent='Ana ɗauko saƙonni...';
     const {data,error}=await client.from('group_messages').select('id,sender_id,body,created_at,voice_path,voice_mime,voice_duration,attachment_path,attachment_name,attachment_mime,attachment_size').order('created_at',{ascending:false}).limit(100);
@@ -160,8 +180,8 @@
     const rows=data.slice().reverse();const profiles=await getProfiles(rows.map(m=>m.sender_id));const parts=[];
     for(const m of rows){const p=profiles[m.sender_id]||{};const name=p.display_name||'Memba';let media='';
       if(m.voice_path){const url=await signedUrl('islam-group-voice',m.voice_path);media=url?`<audio class="mqh-audio" controls preload="none" src="${esc(url)}"></audio>`:'<div class="mqh-meta">Ba a iya buɗe saƙon muryar ba.</div>';}
-      if(m.attachment_path){const url=await signedUrl('islam-group-files',m.attachment_path);if(url&&String(m.attachment_mime||'').startsWith('image/'))media+=`<a href="${esc(url)}" target="_blank" rel="noopener"><img class="mqh-image-preview" src="${esc(url)}" alt="Hoton da aka aika a Group" loading="lazy"></a>`;else media+=url?`<a class="mqh-file" href="${esc(url)}" target="_blank" rel="noopener">📄 ${esc(m.attachment_name||'Buɗe fayil')} · ${((Number(m.attachment_size)||0)/1024/1024).toFixed(2)} MB</a>`:'<div class="mqh-meta">Ba a iya buɗe fayil ɗin ba.</div>';}
-      parts.push(`<article class="mqh-msg${m.sender_id===user.id?' mqh-own':''}"><div class="mqh-msg-head">${avatarMarkup(name,p.avatar_url,true)}<div><div class="mqh-msg-author">${esc(name)}${m.sender_id===user.id?' (Kai)':''}</div><div class="mqh-msg-time">${esc(stamp(m.created_at))}</div></div></div><div style="white-space:pre-wrap">${esc(m.body)}</div>${media}${moderator?`<button class="mqh-btn mqh-danger" data-delete-group="${esc(m.id)}" type="button">Cire saƙo</button>`:''}<button class="mqh-btn mqh-alt" data-report-group="${esc(m.id)}" type="button">Yi rahoto</button></article>`);
+      if(m.attachment_path){const url=await signedUrl('islam-group-files',m.attachment_path);if(url&&String(m.attachment_mime||'').startsWith('image/'))media+=`<a href="${esc(url)}" target="_blank" rel="noopener"><img class="mqh-image-preview" src="${esc(url)}" alt="Hoton da aka aika a Group" loading="lazy"></a>`;else media+=url?`<a class="mqh-file" href="${esc(url)}" target="_blank" rel="noopener"><span class="mqh-file-icon">📄</span><span class="mqh-file-details"><span class="mqh-file-name">${esc(m.attachment_name||'Buɗe fayil')}</span><span class="mqh-file-size">${((Number(m.attachment_size)||0)/1024/1024).toFixed(2)} MB · Buɗe fayil</span></span></a>`:'<div class="mqh-meta">Ba a iya buɗe fayil ɗin ba.</div>';}
+      parts.push(`<article class="mqh-msg${m.sender_id===user.id?' mqh-own':''}"><div class="mqh-msg-head">${avatarMarkup(name,p.avatar_url,true)}<div><div class="mqh-msg-author">${esc(name)}${m.sender_id===user.id?' (Kai)':''}</div><div class="mqh-msg-time">${esc(stamp(m.created_at))}</div></div></div><div class="mqh-msg-body">${esc(m.body)}</div>${media}${moderator?`<button class="mqh-btn mqh-danger" data-delete-group="${esc(m.id)}" type="button">Cire saƙo</button>`:''}<button class="mqh-btn mqh-alt" data-report-group="${esc(m.id)}" type="button">Yi rahoto</button></article>`);
     }
     box.innerHTML=parts.join('');box.scrollTop=box.scrollHeight;box.querySelectorAll('[data-report-group]').forEach(b=>b.onclick=()=>reportMessage(b.dataset.reportGroup));box.querySelectorAll('[data-delete-group]').forEach(b=>b.onclick=()=>deleteGroupMessage(b.dataset.deleteGroup));
   }
