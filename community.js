@@ -54,7 +54,7 @@
     const {error}=await client.storage.from(bucket).upload(path,blob,{contentType:safeMime,upsert:false});if(error)throw error;return path;
   }
   function renderShell(){
-    const host=$('mq-auth'); if(!host || !user || $('mq-community')) return;
+    const host=$('mq-auth'); if(!host || !user) return; const existing=$('mq-community'); if(existing && existing.parentElement===host) return; if(existing) existing.remove();
     const section=document.createElement('section');section.id='mq-community';
     section.innerHTML=`<h3>Islam Group & Voice</h3><p>Saƙonnin murya a Inbox da tattaunawar Group ga masu rajista.</p>
       <div class="mqh-tabs">${button('Inbox Voice','mqh-tab-inbox','mqh-btn mqh-alt')}${button('Islam Group','mqh-tab-group','mqh-btn')}</div>
@@ -126,7 +126,51 @@
   async function reportMessage(messageId){const reason=window.prompt('Me ya sa kake bayar da rahoto? Kada ka saka bayanan sirri.');if(!reason)return;if(reason.trim().length<3){status('mqh-group-status','Bayani ya yi gajarta.');return;}const {error}=await client.from('group_reports').insert({message_id:messageId,reporter_id:user.id,reason:reason.trim().slice(0,500)});status('mqh-group-status',error?'Ba a aika rahoto ba: '+error.message:'An aika rahoto ga masu kula da Group.');}
   async function deleteGroupMessage(id){if(!moderator||!confirm('Kana son cire wannan saƙon daga Group?'))return;const {error}=await client.from('group_messages').delete().eq('id',id);status('mqh-group-status',error?'Ba a cire saƙon ba: '+error.message:'An cire saƙon.');if(!error)await loadGroupMessages();}
   async function loadReports(){const box=$('mqh-reports');box.textContent='Ana ɗauko rahotanni...';const {data,error}=await client.from('group_reports').select('id,message_id,reporter_id,reason,status,created_at').eq('status','pending').order('created_at',{ascending:false}).limit(100);if(error){box.textContent='Ba a iya ɗauko rahotanni ba: '+error.message;return;}if(!data?.length){box.textContent='Babu rahotanni da ke jiran dubawa.';return;}box.innerHTML=data.map(r=>`<article class="mqh-msg"><div class="mqh-meta">Rahoto · ${esc(stamp(r.created_at))}</div><p>${esc(r.reason)}</p><div class="mqh-meta">Message ID: ${esc(r.message_id)}</div><button class="mqh-btn" data-review="${esc(r.id)}" type="button">Yi alamar an duba</button></article>`).join('');box.querySelectorAll('[data-review]').forEach(b=>b.onclick=async()=>{const {error}=await client.from('group_reports').update({status:'reviewed',reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq('id',b.dataset.review);if(error){box.insertAdjacentText('afterbegin','Ba a sabunta rahoton ba: '+error.message);return;}await loadReports();});}
-  function observeAuth(){const host=$('mq-auth');if(!host)return;const mo=new MutationObserver(async()=>{try{const {data}=await client.auth.getSession();if(data.session?.user){user=data.session.user;renderShell();}}catch(_){}});mo.observe(host,{childList:true,subtree:true});client.auth.onAuthStateChange((_e,s)=>{user=s?.user||null;if(user){renderShell();}else{$('mq-community')?.remove();}});client.auth.getSession().then(({data})=>{user=data.session?.user||null;if(user)renderShell();});}
+  let hostObserver=null, observedHost=null, resumeQueued=false, authListenerReady=false;
+  async function restoreCommunity(){
+    if(resumeQueued) return;
+    resumeQueued=true;
+    setTimeout(async()=>{
+      resumeQueued=false;
+      try{
+        const host=$('mq-auth');
+        if(!host) return;
+        if(host!==observedHost) attachHostObserver();
+        const {data,error}=await client.auth.getSession();
+        if(error) throw error;
+        user=data.session?.user||null;
+        if(user) renderShell();
+        else $('mq-community')?.remove();
+      }catch(_){}
+    },150);
+  }
+  function attachHostObserver(){
+    const host=$('mq-auth');
+    if(!host || host===observedHost) return;
+    if(hostObserver) hostObserver.disconnect();
+    observedHost=host;
+    hostObserver=new MutationObserver(()=>{restoreCommunity();});
+    hostObserver.observe(host,{childList:true,subtree:true});
+  }
+  function observeAuth(){
+    attachHostObserver();
+    if(!authListenerReady){
+      authListenerReady=true;
+      client.auth.onAuthStateChange((_e,s)=>{
+        user=s?.user||null;
+        if(user) renderShell();
+        else $('mq-community')?.remove();
+      });
+    }
+    restoreCommunity();
+    // Android may suspend or restore the page while its file picker is open.
+    // Re-check the signed-in session and remount the Community UI on return.
+    window.addEventListener('pageshow',restoreCommunity);
+    window.addEventListener('focus',restoreCommunity);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.visibilityState==='visible') restoreCommunity();
+    });
+  }
   function boot(){client=window.mqClient;addStyle();observeAuth();}
   waitForClient();
 })();
