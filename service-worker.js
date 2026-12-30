@@ -1,4 +1,4 @@
-const CACHE_NAME = "musulunci-quiz-v5";
+const CACHE_NAME = "musulunci-quiz-v6";
 const CACHE_PREFIX = "musulunci-quiz-";
 
 const FILES = [
@@ -7,7 +7,7 @@ const FILES = [
   "./admin.html",
   "./styles.css",
   "./app.js",
-  "./community.js?v=3",
+  "./community.js?v=4",
   "./group-admin.js?v=2",
   "./manifest.json",
   "./icon.svg"
@@ -21,7 +21,6 @@ self.addEventListener("install", event => {
   );
   self.skipWaiting();
 });
-
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys => Promise.all(
@@ -35,11 +34,9 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-
   const url = new URL(request.url);
   const path = url.pathname;
   const isAppCode = /\.(?:html|js|css)$/.test(path);
-
   if (request.mode === "navigate" || isAppCode) {
     event.respondWith((async () => {
       try {
@@ -47,23 +44,18 @@ self.addEventListener("fetch", event => {
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
           await cache.put(request, response.clone());
-          if (request.mode === "navigate") {
-            await cache.put("./index.html", response.clone());
-          }
+          if (request.mode === "navigate") await cache.put("./index.html", response.clone());
         }
         return response;
       } catch (error) {
         const cached = await caches.match(request) || await caches.match(path);
         if (cached) return cached;
-        if (request.mode === "navigate") {
-          return (await caches.match("./index.html")) || (await caches.match("./"));
-        }
+        if (request.mode === "navigate") return (await caches.match("./index.html")) || (await caches.match("./"));
         throw error;
       }
     })());
     return;
   }
-
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
