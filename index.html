@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#126b45">
   <meta name="description" content="Musulunci Quiz — koyon ilimin Musulunci ta tambayoyi cikin Hausa, Larabci da Turanci.">
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=6">
   <title>Musulunci Quiz</title>
   <style id="mq-auth-styles">
   .mq-auth-card{background:#fff;border:1px solid #dce8df;border-radius:18px;padding:17px;margin:16px 0;box-shadow:0 5px 18px #173d2510;color:#18352a}
@@ -30,9 +30,17 @@
     <section id="quiz-screen" class="screen hidden" aria-live="polite"><div class="quiz-top"><button id="back-button" class="text-button">← <span id="back-label">Komawa</span></button><span id="quiz-category" class="pill"></span></div><div class="progress-row"><span id="question-number"></span><span id="score-label"></span></div><div class="progress-track"><div id="progress-fill"></div></div><article class="question-card"><p class="eyebrow" id="question-eyebrow">TAMBAYA</p><h2 id="question-text"></h2><div id="answers" class="answers"></div><div id="feedback" class="feedback hidden" role="status"></div><button id="next-button" class="button button-primary hidden">Tambaya ta gaba</button></article></section>
     <section id="result-screen" class="screen hidden"><div class="result-card"><div class="result-icon">🏆</div><p class="eyebrow" id="result-eyebrow">AN KAMMALA</p><h1 id="result-title">Madalla!</h1><p id="result-copy"></p><div class="score-circle"><strong id="final-score">0/0</strong><span id="points-label">Maki</span></div><p id="result-message"></p><button id="retry-button" class="button button-primary">Sake gwadawa</button><button id="home-button" class="button button-outline">Komawa gida</button></div></section>
   </main>
+  <nav class="mq-app-nav" aria-label="Babban menu">
+    <button type="button" data-app-tab="home" class="is-active"><span class="mq-nav-icon">⌂</span><span>Gida</span></button>
+    <button type="button" data-app-tab="quiz"><span class="mq-nav-icon">✦</span><span>Quiz</span></button>
+    <button type="button" data-app-tab="group"><span class="mq-nav-icon">☪</span><span>Group</span></button>
+    <button type="button" data-app-tab="inbox"><span class="mq-nav-icon">✉</span><span>Inbox</span></button>
+    <a href="./profile.html" data-app-tab="profile"><span class="mq-nav-icon">◉</span><span>Asusu</span></a>
+  </nav>
   <footer><span>© <span id="year"></span> Musulunci Quiz</span><span id="footer-caption">Koyo • Gwaji • Ci gaba</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js?v=104"></script>
-  <script src="community.js?v=10"></script>
+  <script src="community.js?v=11"></script>
+  <script src="app-shell.js?v=1"></script>
 </body>
 </html>

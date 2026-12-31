@@ -132,3 +132,59 @@ footer{max-width:980px;border-top:1px solid rgba(18,107,69,.09);margin-top:22px}
 @media(min-width:700px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{min-height:275px}.category{min-height:165px;padding:19px}.category-icon{width:64px;height:64px;flex-basis:64px}}
 @media(max-width:560px){.topbar{padding:10px 12px}.container{width:min(100% - 20px,980px);margin-top:7px}.hero{min-height:235px;border-radius:25px;padding:25px 20px}.hero h1{font-size:clamp(1.75rem,8vw,2.45rem)}.hero p:not(.eyebrow){font-size:.91rem;line-height:1.55}.crescent{right:12px;top:2px;font-size:4.6rem}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{min-height:142px;padding:13px;border-radius:18px;gap:9px}.category-icon{width:52px;height:52px;flex-basis:52px;border-radius:16px;font-size:1.65rem}.category strong{font-size:.9rem}.category small{font-size:.72rem}.section-heading{margin-top:24px}.section-heading h2{font-size:1.2rem}}
 @media(max-width:350px){.category-grid{grid-template-columns:1fr}.category{min-height:100px;flex-direction:row;align-items:center}}
+
+
+/* MUSULUNCI QUIZ HUB — app-like mobile shell */
+:root{--mq-nav-height:68px}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{min-height:100dvh;padding-bottom:calc(var(--mq-nav-height) + env(safe-area-inset-bottom) + 24px);background:radial-gradient(ellipse at 50% -12%,rgba(215,173,85,.18),transparent 38%),linear-gradient(180deg,#f4f8f4 0%,#eaf2ec 100%)}
+.topbar{position:sticky;top:0;z-index:20;max-width:none;padding:10px max(14px,calc((100vw - 980px)/2));background:rgba(247,250,247,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(18,107,69,.09)}
+.brand{font-size:1.05rem}.brand-mark{border-radius:14px}
+.container{width:min(100% - 18px,980px);margin:10px auto 26px}
+#mq-auth{border-radius:20px!important;border:1px solid rgba(18,107,69,.11)!important;background:rgba(255,255,255,.94)!important;padding:14px!important}
+#mq-community{margin:12px 0 18px!important;border-radius:24px!important;box-shadow:0 14px 38px rgba(13,65,41,.10)!important}
+#mq-community>h3{font-size:18px!important;letter-spacing:-.02em}
+#mqh-hub{padding:13px!important;background:linear-gradient(145deg,#f6f8f0,#e8f1e9)!important}
+.mqh-hub-hero{min-height:188px!important;border-radius:24px!important;padding:24px 19px!important;background:radial-gradient(circle at 80% 22%,rgba(232,201,119,.32),transparent 28%),radial-gradient(circle at 12% 100%,rgba(255,255,255,.10),transparent 30%),linear-gradient(130deg,#063d2b,#08734a 62%,#13543b)!important}
+.mqh-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+.mqh-launch-card{min-height:138px!important;border-radius:20px!important;padding:15px!important;box-shadow:0 8px 22px rgba(15,65,42,.08)!important}
+.mqh-launch-icon{width:48px!important;height:48px!important;border-radius:16px!important;background:linear-gradient(145deg,#e5f2e8,#fff6df)!important}
+.mqh-viewbar{position:sticky;top:0;z-index:5;box-shadow:0 3px 12px rgba(15,55,36,.06)}
+#mqh-group-content{min-height:0!important;background:#eef3e9}
+.mqh-group-cover{display:none!important}
+.mqh-chat-head{position:sticky;top:0;z-index:3;min-height:66px;padding:11px 14px!important;background:linear-gradient(120deg,#06442f,#08734a)!important}
+#mqh-group-feed{height:calc(100dvh - 280px)!important;min-height:340px!important;max-height:690px!important;padding:14px 11px 18px!important;background-color:#e9f0e8!important;background-image:radial-gradient(circle at 15% 20%,rgba(193,163,83,.16) 0 1.5px,transparent 2.5px),radial-gradient(circle at 75% 65%,rgba(31,112,72,.12) 0 1.5px,transparent 2.5px),linear-gradient(145deg,#f3f4e9,#e7f0e8)!important;background-size:38px 38px,52px 52px,auto!important}
+.mqh-msg{max-width:min(86%,540px)!important;border-radius:17px 17px 17px 5px!important;padding:10px 12px!important;box-shadow:0 3px 9px rgba(22,54,36,.07)!important}
+.mqh-msg.mqh-own{border-radius:17px 17px 5px 17px!important;background:linear-gradient(145deg,#e4f5df,#d9eedb)!important}
+.mqh-chat-compose{position:sticky;bottom:0;z-index:4;padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.97)!important;backdrop-filter:blur(14px);border-top:1px solid #dce7df!important}
+.mqh-compose-box{border-radius:24px!important;min-height:46px}
+#mqh-group-text{min-height:42px!important;font-size:15px!important}
+.mqh-compose-icon{min-width:42px!important;min-height:44px!important;font-size:22px!important}
+.mqh-send{width:48px!important;height:48px!important;min-width:48px!important;box-shadow:0 5px 13px rgba(8,115,74,.2)}
+#mqh-inbox-area{min-height:48vh;border-radius:0 0 20px 20px!important}
+#mqh-inbox-audio-list{gap:10px!important}
+.mq-app-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));min-height:calc(var(--mq-nav-height) + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);border-top:1px solid rgba(18,107,69,.13);box-shadow:0 -8px 28px rgba(13,55,36,.09);backdrop-filter:blur(18px)}
+.mq-app-nav button,.mq-app-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:50px;padding:4px 2px;border:0;border-radius:14px;background:transparent;color:#68786d;text-decoration:none;font:650 10px/1.15 system-ui;cursor:pointer}
+.mq-app-nav .mq-nav-icon{display:grid;place-items:center;width:30px;height:27px;font-size:22px;line-height:1;color:#567362}
+.mq-app-nav button.is-active,.mq-app-nav a.is-active{color:#075b3c;background:#eaf4ec}
+.mq-app-nav .is-active .mq-nav-icon{color:#08734a}
+footer{padding-bottom:16px!important;font-size:11px!important}
+@media(max-width:560px){
+  .topbar{padding:8px 11px!important;gap:8px!important}
+  .language-label{font-size:10px}
+  .topbar select{min-height:38px;padding:5px 8px;font-size:12px}
+  .container{width:calc(100% - 12px)!important;margin:7px auto 18px!important}
+  #mq-auth{padding:11px!important;border-radius:17px!important}
+  #mq-community{margin:8px 0 14px!important;border-radius:19px!important}
+  .mqh-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .mqh-launch-card{min-height:126px!important;padding:12px!important}
+  .mqh-launch-card strong{font-size:14px!important}
+  .mqh-launch-card small{font-size:11px!important}
+  #mqh-group-feed{height:calc(100dvh - 260px)!important;min-height:300px!important}
+  .mqh-tool-row{align-items:center}
+  .mqh-file-name{min-width:100%;font-size:11px}
+  .hero{border-radius:22px!important;min-height:210px!important}
+  .category{min-height:126px!important}
+}
+@media(max-width:360px){.mqh-hub-grid{grid-template-columns:1fr!important}.mqh-launch-card{min-height:98px!important;flex-direction:row!important;align-items:center!important}}
+@media(min-width:760px){.mq-app-nav{left:50%;right:auto;transform:translateX(-50%);width:min(520px,calc(100% - 30px));border:1px solid rgba(18,107,69,.13);border-bottom:0;border-radius:20px 20px 0 0}}
