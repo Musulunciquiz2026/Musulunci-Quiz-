@@ -9,6 +9,9 @@
   };
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const $ = id => document.getElementById(id);
+  const VIEW_KEY = 'mqh-community-view-v1';
+  const PICK_PENDING_KEY = 'mqh-group-picker-pending-v1';
+  const safeSession = { get(key){try{return sessionStorage.getItem(key);}catch(_){return null;}}, set(key,value){try{sessionStorage.setItem(key,value);}catch(_){}} , remove(key){try{sessionStorage.removeItem(key);}catch(_){}} };
   const stamp = v => new Date(v).toLocaleString();
   let client, user, recorder, recordingStream, recordingChunks = [], recordingStarted = 0, recordingTimer = null;
   let inboxVoiceBusy = false, groupBusy = false, moderator = false;
@@ -70,7 +73,8 @@
     .mqh-compose-icon{border:0;background:transparent;color:#52705d;min-width:38px;min-height:40px;font-size:20px;cursor:pointer}
     .mqh-send{width:48px;height:48px;min-width:48px;border:0;border-radius:50%;background:#08734a;color:#fff;font-size:19px;font-weight:800;cursor:pointer}
     .mqh-tool-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:8px}.mqh-tool-row .mqh-btn{min-height:36px;padding:7px 11px;font-size:12px}
-    .mqh-file-pick{display:none!important}
+    /* Keep file inputs in the document flow for Android/Chrome file-picker compatibility. */
+    .mqh-file-pick{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
     .mqh-file-name{font-size:11px;color:#5c7163;overflow-wrap:anywhere;flex:1;min-width:100px}.mqh-status{font-size:12px;color:#365b46;white-space:pre-wrap;margin:7px 2px 0}
     .mqh-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#mqh-inbox-area{padding:14px;background:#f4f8f4}
     #mqh-inbox-audio-list{display:flex;flex-direction:column;gap:9px}#mqh-inbox-area .mqh-msg{width:min(100%,520px);max-width:100%;margin:0}
@@ -150,18 +154,20 @@
         </div><div id="mqh-moderation" hidden class="mqh-panel"><h3>Kula da Group</h3><button id="mqh-reports-refresh" class="mqh-btn mqh-alt" type="button">Duba rahotanni</button><div id="mqh-reports"></div></div>
       </div></div></div>`;
     host.insertAdjacentElement('afterend',section);
-    const showView=name=>{$('mqh-hub').hidden=name!=='hub';$('mqh-inbox-view').hidden=name!=='inbox';$('mqh-group-view').hidden=name!=='group';};
+    const showView=name=>{safeSession.set(VIEW_KEY,name);if(name!=='group')safeSession.remove(PICK_PENDING_KEY);$('mqh-hub').hidden=name!=='hub';$('mqh-inbox-view').hidden=name!=='inbox';$('mqh-group-view').hidden=name!=='group';};
     $('mqh-open-inbox').onclick=()=>{showView('inbox');loadInboxVoice();};
     $('mqh-open-group').onclick=()=>{showView('group');loadGroup();};
     $('mqh-inbox-back').onclick=()=>showView('hub');$('mqh-group-back').onclick=()=>showView('hub');
     $('mqh-inbox-record').onclick=()=>startRecording(async(blob,seconds,mime)=>{try{status('mqh-inbox-audio-status','Ana aika saƙon murya...');const path=await uploadAudio('inbox-voice',blob);const {error}=await client.from('messages').insert({user_id:user.id,sender_id:user.id,body:'Saƙon murya',voice_path:path,voice_mime:(mime||blob.type||'audio/webm').split(';')[0],voice_duration:seconds});if(error)throw error;status('mqh-inbox-audio-status','An aika saƙon murya ga Admin.');await loadInboxVoice();}catch(e){status('mqh-inbox-audio-status','Ba a aika ba: '+e.message);}},'mqh-inbox-audio-status');
     $('mqh-inbox-stop').onclick=()=>stopRecording('mqh-inbox-audio-status');
-    $('mqh-group-pick').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();$('mqh-group-file').click();});
-    $('mqh-group-file').addEventListener('change',event=>{event.stopPropagation();const f=event.currentTarget.files?.[0];$('mqh-file-name').textContent=f?`An zaɓa: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`:'Ba a zaɓi fayil ba tukuna.';status('mqh-group-status',f?'An karɓi zaɓin fayil. Danna Aika fayil.':'');});
+    $('mqh-group-pick').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();safeSession.set(VIEW_KEY,'group');safeSession.set(PICK_PENDING_KEY,'1');$('mqh-group-file').click();});
+    $('mqh-group-file').addEventListener('change',event=>{event.stopPropagation();const f=event.currentTarget.files?.[0];safeSession.remove(PICK_PENDING_KEY);safeSession.set(VIEW_KEY,'group');$('mqh-file-name').textContent=f?`An zaɓa: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`:'Ba a zaɓi fayil ba tukuna.';status('mqh-group-status',f?'An karɓi zaɓin fayil. Danna Aika fayil.':'');});
+    $('mqh-group-file').addEventListener('cancel',()=>{safeSession.remove(PICK_PENDING_KEY);status('mqh-group-status','Ba a zaɓi hoto ba. Za ka iya sake gwadawa.');});
     $('mqh-avatar-file').addEventListener('change',()=>{const f=$('mqh-avatar-file').files?.[0];if(f)status('mqh-profile-status',`An zaɓi hoto: ${f.name}. Danna Ajiye / Canza hoto.`);});
     $('mqh-avatar-save').onclick=saveAvatar;
     $('mqh-group-refresh').onclick=loadGroup;$('mqh-group-send').onclick=sendGroupText;
     $('mqh-group-text').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGroupText();}});$('mqh-group-record').onclick=()=>startRecording(sendGroupVoice,'mqh-group-status');$('mqh-group-stop').onclick=()=>stopRecording('mqh-group-status');$('mqh-group-upload').onclick=sendGroupFile;$('mqh-reports-refresh').onclick=loadReports;
+    restoreCommunityView();
     loadMyProfile();loadInboxVoice();
   }
   async function saveAvatar(){
@@ -220,9 +226,24 @@
   async function reportMessage(messageId){const reason=window.prompt('Me ya sa kake bayar da rahoto? Kada ka saka bayanan sirri.');if(!reason)return;if(reason.trim().length<3){status('mqh-group-status','Bayani ya yi gajarta.');return;}const {error}=await client.from('group_reports').insert({message_id:messageId,reporter_id:user.id,reason:reason.trim().slice(0,500)});status('mqh-group-status',error?'Ba a aika rahoto ba: '+error.message:'An aika rahoto ga masu kula da Group.');}
   async function deleteGroupMessage(id){if(!moderator||!confirm('Kana son cire wannan saƙon daga Group?'))return;const {error}=await client.from('group_messages').delete().eq('id',id);status('mqh-group-status',error?'Ba a cire saƙon ba: '+error.message:'An cire saƙon.');if(!error)await loadGroupMessages();}
   async function loadReports(){const box=$('mqh-reports');box.textContent='Ana ɗauko rahotanni...';const {data,error}=await client.from('group_reports').select('id,message_id,reporter_id,reason,status,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(100);if(error){box.textContent='Ba a iya ɗauko rahotanni ba: '+error.message;return;}if(!data?.length){box.textContent='Babu rahotanni da ke jiran dubawa.';return;}box.innerHTML=data.map(r=>`<article class="mqh-msg"><div class="mqh-meta">Rahoto · ${esc(stamp(r.created_at))}</div><p>${esc(r.reason)}</p><div class="mqh-meta">Message ID: ${esc(r.message_id)}</div><button class="mqh-btn" data-review="${esc(r.id)}" type="button">Yi alamar an duba</button></article>`).join('');box.querySelectorAll('[data-review]').forEach(b=>b.onclick=async()=>{const {error}=await client.from('group_reports').update({status:'reviewed',reviewed_by:user.id,reviewed_at:new Date().toISOString()}).eq('id',b.dataset.review);if(error){box.insertAdjacentText('afterbegin','Ba a sabunta rahoton ba: '+error.message);return;}await loadReports();});}
+  function restoreCommunityView(){
+    const section=$('mq-community');if(!section)return;
+    const view=safeSession.get(VIEW_KEY)||'hub';
+    const hub=$('mqh-hub'),inbox=$('mqh-inbox-view'),group=$('mqh-group-view');
+    if(hub)hub.hidden=view!=='hub';if(inbox)inbox.hidden=view!=='inbox';if(group)group.hidden=view!=='group';
+    if(view==='group'){
+      const field=$('mqh-group-file'),file=field?.files?.[0],name=$('mqh-file-name');
+      if(file&&name){safeSession.remove(PICK_PENDING_KEY);name.textContent=`An zaɓa: ${file.name} (${(file.size/1024/1024).toFixed(2)} MB)`;status('mqh-group-status','An dawo da zaɓin fayil. Danna Aika fayil.');}
+      else if(safeSession.get(PICK_PENDING_KEY)==='1'){safeSession.remove(PICK_PENDING_KEY);if(name)name.textContent='Ba a zaɓi fayil ba tukuna.';status('mqh-group-status','Shafin ya sake buɗewa bayan ka fita zuwa Gallery. Android bai dawo da hoton ba; ka sake danna ＋ ka zaɓe shi.');}
+      loadGroup();
+      setTimeout(()=>section.scrollIntoView({block:'start',behavior:'auto'}),80);
+    } else if(view==='inbox'){
+      loadInboxVoice();
+    }
+  }
   let resumeQueued=false,authListenerReady=false;
-  async function restoreCommunity(){if(resumeQueued)return;resumeQueued=true;setTimeout(async()=>{resumeQueued=false;try{const {data,error}=await client.auth.getSession();if(error)throw error;user=data.session?.user||null;if(user)renderShell();else $('mq-community')?.remove();}catch(e){console.warn('Community restore:',e.message);}},200);}
-  function observeAuth(){if(!authListenerReady){authListenerReady=true;client.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)renderShell();else $('mq-community')?.remove();});}window.addEventListener('pageshow',restoreCommunity);restoreCommunity();}
+  async function restoreCommunity(){if(resumeQueued)return;resumeQueued=true;setTimeout(async()=>{resumeQueued=false;try{const {data,error}=await client.auth.getSession();if(error)throw error;user=data.session?.user||null;if(user){renderShell();restoreCommunityView();}else $('mq-community')?.remove();}catch(e){console.warn('Community restore:',e.message);}},200);}
+  function observeAuth(){if(!authListenerReady){authListenerReady=true;client.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user){renderShell();restoreCommunityView();}else $('mq-community')?.remove();});}window.addEventListener('pageshow',restoreCommunity);restoreCommunity();}
   function boot(){client=window.mqClient;addStyle();observeAuth();}
   waitForClient();
 })();
