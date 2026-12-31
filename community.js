@@ -20,6 +20,23 @@
     #mq-community>*{position:relative}
     #mq-community>h3{font-size:20px;margin:0;padding:18px 18px 4px;color:#0a5035}
     #mq-community>p{margin:0;padding:0 18px 14px;color:#64766b;font-size:13px}
+    #mqh-hub{padding:16px;background:linear-gradient(150deg,#f7f9f2,#eaf3eb)}
+    .mqh-hub-hero{position:relative;isolation:isolate;overflow:hidden;min-height:205px;padding:25px 20px;border-radius:23px;color:#fff;background:radial-gradient(circle at 78% 20%,rgba(232,201,119,.28),transparent 28%),linear-gradient(125deg,#063d2b,#08734a 58%,#174d3b);box-shadow:0 12px 28px rgba(5,65,41,.2)}
+    .mqh-hub-hero:before{content:"☪";position:absolute;z-index:-1;right:14px;top:-34px;font-size:160px;line-height:1;color:rgba(255,224,153,.16)}
+    .mqh-hub-hero:after{content:"۞  ✧  ۞  ✧  ۞";position:absolute;z-index:-1;right:15px;bottom:12px;color:rgba(255,226,162,.35);font-size:20px;letter-spacing:8px}
+    .mqh-hub-hero .mqh-kicker{font-size:11px;letter-spacing:2px;color:#f4d78e;font-weight:800;margin:0 0 8px}
+    .mqh-hub-hero h2{font-size:clamp(25px,6vw,36px);line-height:1.12;margin:0 0 9px;color:#fff}
+    .mqh-hub-hero p{max-width:430px;margin:0;color:#e2eee5;line-height:1.5;font-size:13px}
+    .mqh-hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+    .mqh-launch-card{min-height:148px;text-align:left;text-align:start;border:1px solid #d9e5d9;border-radius:19px;padding:15px;background:#fff;color:#174b34;box-shadow:0 6px 18px rgba(24,66,42,.07);cursor:pointer}
+    .mqh-launch-card:active{transform:scale(.985)}.mqh-launch-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#e7f2e9;color:#08734a;font-size:25px;margin-bottom:11px}
+    .mqh-launch-card strong{display:block;font-size:16px}.mqh-launch-card small{display:block;color:#708176;line-height:1.4;margin-top:5px}
+    .mqh-viewbar{display:flex;align-items:center;gap:10px;padding:11px 13px;background:#fff;border-bottom:1px solid #e0e9e1}
+    .mqh-viewbar strong{flex:1;color:#155b3b;font-size:15px}.mqh-back{background:#e9f2eb;color:#155b3b;border:0;border-radius:12px;min-height:42px;padding:8px 13px;font-weight:750}
+    .mqh-group-cover{position:relative;overflow:hidden;padding:24px 18px 21px;color:#fff;background:radial-gradient(circle at 80% 18%,rgba(244,213,143,.26),transparent 25%),linear-gradient(125deg,#06442f,#08734a 58%,#174d3b)}
+    .mqh-group-cover:after{content:"۞  ✧  ☾  ✧  ۞";display:block;margin-top:17px;color:rgba(255,226,162,.52);font-size:20px;letter-spacing:5px}
+    .mqh-group-cover h2{font-size:25px;margin:0 0 5px;color:#fff}.mqh-group-cover p{margin:0;color:#e0eee4;font-size:12px}
+    @media(max-width:420px){.mqh-hub-grid{grid-template-columns:1fr}.mqh-launch-card{min-height:115px}}
     .mqh-profile{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid #e4ebe5;border-bottom:1px solid #e4ebe5;background:#fff}
     .mqh-profile-actions{flex:1;min-width:0}.mqh-profile-actions input{max-width:100%;font-size:13px}
     .mqh-avatar{width:44px;height:44px;min-width:44px;border-radius:50%;object-fit:cover;background:#dcebe0;color:#155b3b;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;overflow:hidden}
@@ -118,21 +135,25 @@
     }
     if(section)section.remove();
     section=document.createElement('section');section.id='mq-community';
-    section.innerHTML=`<h3>Islam Group & Voice</h3><p>Saƙonnin murya a Inbox da tattaunawar Group ga masu rajista.</p>
+    section.innerHTML=`<h3>Musulunci Quiz Hub</h3><p>Wurin sadarwa da tattaunawa tsakanin mambobi.</p>
       <div class="mqh-profile"><div id="mqh-my-avatar" class="mqh-avatar">M</div><div class="mqh-profile-actions"><strong id="mqh-my-name">Profile</strong><div class="mqh-meta">Hoton Profile naka zai bayyana ga sauran mambobin Group.</div><input id="mqh-avatar-file" class="mqh-file-pick" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><div class="mqh-row">${button('Ajiye / Canza hoto','mqh-avatar-save','mqh-btn mqh-alt')}</div><div id="mqh-profile-status" class="mqh-status" aria-live="polite"></div></div></div>
-      <div class="mqh-tabs">${button('Inbox Voice','mqh-tab-inbox','mqh-btn mqh-alt')}${button('Islam Group','mqh-tab-group','mqh-btn')}</div>
-      <div id="mqh-inbox-area" class="mqh-panel"><h3>Saƙon murya a Inbox</h3><p>Wannan tattaunawar sirri ce tsakaninka da Admin.</p><div id="mqh-inbox-audio-list">Ana ɗauko saƙonni...</div><div class="mqh-row">${button('Fara ɗaukar murya','mqh-inbox-record')}${button('Tsaya','mqh-inbox-stop','mqh-btn mqh-alt')}</div><div id="mqh-inbox-audio-status" class="mqh-status"></div></div>
-      <div id="mqh-group-area" class="mqh-panel" hidden><div id="mqh-group-gate">Ana duba izinin shiga Group...</div><div id="mqh-group-content" hidden>
-        <div class="mqh-chat-head"><div class="mqh-chat-symbol" aria-hidden="true">☪</div><div><div class="mqh-chat-title">Islam Group</div><div class="mqh-chat-subtitle">Tattaunawar mambobi • Musulunci Quiz</div></div>${button('↻','mqh-group-refresh','mqh-btn mqh-refresh')}</div>
-        <div id="mqh-announcements"></div>
-        <div id="mqh-group-feed" aria-live="polite">Ana ɗauko saƙonni...</div>
+      <div id="mqh-hub"><div class="mqh-hub-hero"><p class="mqh-kicker">MUSULUNCI QUIZ COMMUNITY</p><h2>Haɗuwa da Zumunci</h2><p>Wuri na musamman domin tattaunawa, musayar ilimi da sadarwa cikin ladabi.</p></div>
+        <div class="mqh-hub-grid"><button id="mqh-open-group" class="mqh-launch-card" type="button"><span class="mqh-launch-icon">☪</span><strong>Islam Group</strong><small>Babban gidan tattaunawar mambobi, saƙonni, hotuna da fayiloli.</small></button>
+        <button id="mqh-open-inbox" class="mqh-launch-card" type="button"><span class="mqh-launch-icon">✉</span><strong>Chat Inbox</strong><small>Tattaunawa ta sirri tsakaninka da Admin.</small></button></div></div>
+      <div id="mqh-inbox-view" hidden><div class="mqh-viewbar"><button id="mqh-inbox-back" class="mqh-back" type="button">← Gida</button><strong>Chat Inbox</strong></div><div id="mqh-inbox-area" class="mqh-panel"><p>Wannan tattaunawar sirri ce tsakaninka da Admin.</p><div id="mqh-inbox-audio-list">Ana ɗauko saƙonni...</div><div class="mqh-row">${button('Fara ɗaukar murya','mqh-inbox-record')}${button('Tsaya','mqh-inbox-stop','mqh-btn mqh-alt')}</div><div id="mqh-inbox-audio-status" class="mqh-status"></div></div></div>
+      <div id="mqh-group-view" hidden><div class="mqh-viewbar"><button id="mqh-group-back" class="mqh-back" type="button">← Gida</button><strong>Islam Group</strong></div><div id="mqh-group-area" class="mqh-panel"><div id="mqh-group-gate">Ana duba izinin shiga Group...</div><div id="mqh-group-content" hidden>
+        <div class="mqh-group-cover"><h2>☪ Islam Group</h2><p>Musulunci Quiz • Ilimi • Zumunci • Tattaunawa</p></div>
+        <div class="mqh-chat-head"><div class="mqh-chat-symbol" aria-hidden="true">۞</div><div><div class="mqh-chat-title">Babban gidan Group</div><div class="mqh-chat-subtitle">Tattaunawar mambobi • Musulunci Quiz</div></div>${button('↻','mqh-group-refresh','mqh-btn mqh-refresh')}</div>
+        <div id="mqh-announcements"></div><div id="mqh-group-feed" aria-live="polite">Ana ɗauko saƙonni...</div>
         <div class="mqh-chat-compose"><div class="mqh-compose-line"><div class="mqh-compose-box"><button id="mqh-group-pick" class="mqh-compose-icon" type="button" title="Haɗa hoto ko fayil" aria-label="Zaɓi hoto ko fayil">＋</button><textarea id="mqh-group-text" maxlength="2000" rows="1" aria-label="Rubuta saƙo" placeholder="Rubuta saƙo..."></textarea><button id="mqh-group-record" class="mqh-compose-icon" type="button" title="Fara ɗaukar murya" aria-label="Fara ɗaukar murya">🎙</button></div><button id="mqh-group-send" class="mqh-send" type="button" aria-label="Aika saƙo" title="Aika saƙo">➤</button></div>
           <div class="mqh-tool-row"><input id="mqh-group-file" class="mqh-file-pick" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.txt,.doc,.docx,.xls,.xlsx,.ppt,.pptx,application/pdf,image/*,text/plain,application/msword,application/vnd.openxmlformats-officedocument.*"><span id="mqh-file-name" class="mqh-file-name" aria-live="polite">Ba a zaɓi fayil ba tukuna.</span>${button('Aika fayil','mqh-group-upload','mqh-btn mqh-alt')}${button('Tsaya murya','mqh-group-stop','mqh-btn mqh-alt')}</div><div id="mqh-group-status" class="mqh-status" aria-live="polite"></div>
         </div><div id="mqh-moderation" hidden class="mqh-panel"><h3>Kula da Group</h3><button id="mqh-reports-refresh" class="mqh-btn mqh-alt" type="button">Duba rahotanni</button><div id="mqh-reports"></div></div>
-      </div></div>`;
+      </div></div></div>`;
     host.insertAdjacentElement('afterend',section);
-    $('mqh-tab-inbox').onclick=()=>{$('mqh-inbox-area').hidden=false;$('mqh-group-area').hidden=true;loadInboxVoice();};
-    $('mqh-tab-group').onclick=()=>{$('mqh-inbox-area').hidden=true;$('mqh-group-area').hidden=false;loadGroup();};
+    const showView=name=>{$('mqh-hub').hidden=name!=='hub';$('mqh-inbox-view').hidden=name!=='inbox';$('mqh-group-view').hidden=name!=='group';};
+    $('mqh-open-inbox').onclick=()=>{showView('inbox');loadInboxVoice();};
+    $('mqh-open-group').onclick=()=>{showView('group');loadGroup();};
+    $('mqh-inbox-back').onclick=()=>showView('hub');$('mqh-group-back').onclick=()=>showView('hub');
     $('mqh-inbox-record').onclick=()=>startRecording(async(blob,seconds,mime)=>{try{status('mqh-inbox-audio-status','Ana aika saƙon murya...');const path=await uploadAudio('inbox-voice',blob);const {error}=await client.from('messages').insert({user_id:user.id,sender_id:user.id,body:'Saƙon murya',voice_path:path,voice_mime:(mime||blob.type||'audio/webm').split(';')[0],voice_duration:seconds});if(error)throw error;status('mqh-inbox-audio-status','An aika saƙon murya ga Admin.');await loadInboxVoice();}catch(e){status('mqh-inbox-audio-status','Ba a aika ba: '+e.message);}},'mqh-inbox-audio-status');
     $('mqh-inbox-stop').onclick=()=>stopRecording('mqh-inbox-audio-status');
     $('mqh-group-pick').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();$('mqh-group-file').click();});
