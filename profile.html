@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073d2a">
-  <title>Asusuna — MUSULUNCI SOCIAL HUB</title>
+  <title>Asusuna — MUSULUNCI QUIZ HUB</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root{--green:#073d2a;--green2:#126b45;--gold:#d6ae5b;--ink:#18352a;--muted:#68796f;--paper:#f3f7f4}
@@ -47,7 +47,7 @@
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="back" href="./">← Komawa MUSULUNCI SOCIAL HUB</a>
+      <a class="back" href="./">← Komawa MUSULUNCI QUIZ HUB</a>
       <h1 class="heading">Asusuna</h1>
       <p class="sub">Bayanan memba da tarihin ci gaban Quiz</p>
     </div>
@@ -69,7 +69,7 @@
       <a class="home-link" href="./">Komawa gida</a>
       <button id="logout" type="button">Fita daga asusu</button>
     </div>
-    <p class="footer">MUSULUNCI SOCIAL HUB · Ilimi • Al’umma • Sadarwa</p>
+    <p class="footer">MUSULUNCI QUIZ HUB · Koyo • Gwaji • Ci gaba</p>
   </main>
   <script>
     const client = window.supabase.createClient(
@@ -100,7 +100,7 @@
         <div class="identity">
           <div class="avatar" aria-hidden="true">${esc(initial.toUpperCase())}</div>
           <div><h2 class="name">${esc(displayName)}</h2>
-          <p class="email-note">Memba na MUSULUNCI SOCIAL HUB</p></div>
+          <p class="email-note">Memba na MUSULUNCI QUIZ HUB</p></div>
         </div>
         <p class="joined">An buɗe asusu: ${esc(dateText(user.created_at))}</p>`;
       const {data:results,error} = await client.from("quiz_results")

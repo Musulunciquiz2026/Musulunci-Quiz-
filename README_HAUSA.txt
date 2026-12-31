@@ -1,8 +1,4 @@
-MUSULUNCI SOCIAL HUB — SABON SABUNTAWA
-
-An sabunta sunan fuskar manhajar zuwa MUSULUNCI SOCIAL HUB. An kiyaye tsarin quiz, shiga asusu, community, group, inbox, profile da admin.
-
-
+MUSULUNCI QUIZ — SIGAR FARKO
 
 ABUBUWAN DA KE CIKI
 - Zaɓin Hausa, Larabci da Turanci.

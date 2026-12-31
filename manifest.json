@@ -1,12 +1,12 @@
 {
   "name": "MUSULUNCI SOCIAL HUB",
-  "short_name": "Social Hub",
-  "description": "Ilimi, al’umma da sadarwa cikin Hausa, Larabci da Turanci.",
+  "short_name": "SOCIAL HUB",
+  "description": "Ilimi, al’umma da sadarwa cikin ladabi.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7faf7",
-  "theme_color": "#126b45",
+  "background_color": "#f4f8f4",
+  "theme_color": "#0b6845",
   "icons": [
     {
       "src": "icon.svg",
