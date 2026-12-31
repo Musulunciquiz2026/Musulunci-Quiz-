@@ -1,7 +1,7 @@
 {
-  "name": "Musulunci Quiz",
-  "short_name": "Musulunci Quiz",
-  "description": "Koyon ilimin Musulunci ta tambayoyi cikin Hausa, Larabci da Turanci.",
+  "name": "MUSULUNCI SOCIAL HUB",
+  "short_name": "Social Hub",
+  "description": "Ilimi, al’umma da sadarwa cikin Hausa, Larabci da Turanci.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
