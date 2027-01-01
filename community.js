@@ -140,7 +140,7 @@
     if(section)section.remove();
     section=document.createElement('section');section.id='mq-community';
     section.innerHTML=`<h3>Musulunci Quiz Hub</h3><p>Wurin sadarwa da tattaunawa tsakanin mambobi.</p>
-      <div class="mqh-profile"><div id="mqh-my-avatar" class="mqh-avatar">M</div><div class="mqh-profile-actions"><strong id="mqh-my-name">Profile</strong><div class="mqh-meta">Hoton Profile naka zai bayyana ga sauran mambobin Group.</div><input id="mqh-avatar-file" class="mqh-file-pick" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><div class="mqh-row">${button('Ajiye / Canza hoto','mqh-avatar-save','mqh-btn mqh-alt')}</div><div id="mqh-profile-status" class="mqh-status" aria-live="polite"></div></div></div>
+      <div class="mqh-profile"><div id="mqh-my-avatar" class="mqh-avatar">M</div><div class="mqh-profile-actions"><strong id="mqh-my-name">Profile</strong><div class="mqh-meta">Hoton Profile naka zai bayyana ga sauran mambobin Group.</div><input id="mqh-avatar-file" class="mqh-file-pick" type="file" accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif"><div class="mqh-row">${button('Zaɓi hoton Profile','mqh-avatar-pick')}${button('Ajiye / Canza hoto','mqh-avatar-save','mqh-btn mqh-alt')}</div><div id="mqh-avatar-file-name" class="mqh-file-name" aria-live="polite">Ba a zaɓi hoto ba tukuna.</div><div id="mqh-profile-status" class="mqh-status" aria-live="polite"></div></div></div>
       <div id="mqh-hub"><div class="mqh-hub-hero"><p class="mqh-kicker">MUSULUNCI QUIZ COMMUNITY</p><h2>Haɗuwa da Zumunci</h2><p>Wuri na musamman domin tattaunawa, musayar ilimi da sadarwa cikin ladabi.</p></div>
         <div class="mqh-hub-grid"><button id="mqh-open-group" class="mqh-launch-card" type="button"><span class="mqh-launch-icon">☪</span><strong>Islam Group</strong><small>Babban gidan tattaunawar mambobi, saƙonni, hotuna da fayiloli.</small></button>
         <button id="mqh-open-inbox" class="mqh-launch-card" type="button"><span class="mqh-launch-icon">✉</span><strong>Chat Inbox</strong><small>Tattaunawa ta sirri tsakaninka da Admin.</small></button></div></div>
@@ -163,7 +163,8 @@
     $('mqh-group-pick').addEventListener('click',event=>{event.preventDefault();event.stopPropagation();safeSession.set(VIEW_KEY,'group');safeSession.set(PICK_PENDING_KEY,'1');$('mqh-group-file').click();});
     $('mqh-group-file').addEventListener('change',event=>{event.stopPropagation();const f=event.currentTarget.files?.[0];safeSession.remove(PICK_PENDING_KEY);safeSession.set(VIEW_KEY,'group');$('mqh-file-name').textContent=f?`An zaɓa: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`:'Ba a zaɓi fayil ba tukuna.';status('mqh-group-status',f?'An karɓi zaɓin fayil. Danna Aika fayil.':'');});
     $('mqh-group-file').addEventListener('cancel',()=>{safeSession.remove(PICK_PENDING_KEY);status('mqh-group-status','Ba a zaɓi hoto ba. Za ka iya sake gwadawa.');});
-    $('mqh-avatar-file').addEventListener('change',()=>{const f=$('mqh-avatar-file').files?.[0];if(f)status('mqh-profile-status',`An zaɓi hoto: ${f.name}. Danna Ajiye / Canza hoto.`);});
+    $('mqh-avatar-pick').onclick=()=>{const field=$('mqh-avatar-file');field.value='';field.click();};
+    $('mqh-avatar-file').addEventListener('change',()=>{const f=$('mqh-avatar-file').files?.[0];$('mqh-avatar-file-name').textContent=f?`An zaɓa: ${f.name} (${(f.size/1024/1024).toFixed(2)} MB)`:'Ba a zaɓi hoto ba tukuna.';if(f)status('mqh-profile-status','An zaɓi hoto. Danna Ajiye / Canza hoto.');});
     $('mqh-avatar-save').onclick=saveAvatar;
     $('mqh-group-refresh').onclick=loadGroup;$('mqh-group-send').onclick=sendGroupText;
     $('mqh-group-text').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendGroupText();}});$('mqh-group-record').onclick=()=>startRecording(sendGroupVoice,'mqh-group-status');$('mqh-group-stop').onclick=()=>stopRecording('mqh-group-status');$('mqh-group-upload').onclick=sendGroupFile;$('mqh-reports-refresh').onclick=loadReports;
@@ -173,13 +174,15 @@
   async function saveAvatar(){
     const field=$('mqh-avatar-file'),file=field?.files?.[0];
     if(!file){status('mqh-profile-status','Da farko zaɓi hoto daga wayarka.');return;}
-    const allowed={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
-    const ext=allowed[file.type];if(!ext){status('mqh-profile-status','A halin yanzu JPG, PNG, WEBP ko GIF kawai ake karɓa.');return;}
+    const byMime={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'};
+    const byExt=String(file.name||'').toLowerCase().match(/\.(jpe?g|png|webp|gif)$/)?.[1];
+    const ext=byMime[file.type]||(byExt==='jpeg'?'jpg':byExt);if(!ext){status('mqh-profile-status','A halin yanzu JPG, PNG, WEBP ko GIF kawai ake karɓa.');return;}
+    const contentType=file.type||({jpg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'}[ext]);
     if(file.size>5*1024*1024){status('mqh-profile-status','Hoton ya wuce iyakar 5MB. Zaɓi hoto mafi ƙanƙanta.');return;}
     try{
       status('mqh-profile-status','Ana loda hoton Profile...');
       const path=`${user.id}/profile-${crypto.randomUUID()}.${ext}`;
-      const {error:uploadError}=await client.storage.from('profile-photos').upload(path,file,{contentType:file.type,upsert:false});
+      const {error:uploadError}=await client.storage.from('profile-photos').upload(path,file,{contentType,upsert:false});
       if(uploadError)throw uploadError;
       const {data}=client.storage.from('profile-photos').getPublicUrl(path);
       const avatarUrl=data?.publicUrl;if(!avatarUrl)throw new Error('Ba a samu hanyar hoton ba.');
