@@ -1,4 +1,4 @@
-const CACHE_NAME = "musulunci-quiz-v6";
+const CACHE_NAME = "musulunci-quiz-v7";
 const CACHE_PREFIX = "musulunci-quiz-";
 
 const FILES = [
@@ -6,7 +6,8 @@ const FILES = [
   "./index.html",
   "./admin.html",
   "./styles.css",
-  "./app.js",
+  "./app.js?v=105",
+  "./friends.js?v=2",
   "./community.js?v=12",
   "./app-shell.js?v=1",
   "./group-admin.js?v=2",
