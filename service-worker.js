@@ -1,4 +1,4 @@
-const CACHE_NAME = "musulunci-quiz-v4";
+const CACHE_NAME = "musulunci-quiz-v5";
 const CACHE_PREFIX = "musulunci-quiz-";
 
 const FILES = [
