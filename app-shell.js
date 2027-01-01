@@ -18,6 +18,7 @@
       return;
     }
     if (name === 'quiz') { $('start-button')?.click(); goTop('home-screen'); return; }
+    if (name === 'friends') { if (window.mqOpenFriends) window.mqOpenFriends(); else { goTop('mq-auth'); } return; }
     const target = name === 'group' ? 'mqh-open-group' : 'mqh-open-inbox';
     const button = $(target);
     if (button) {
