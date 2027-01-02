@@ -9,7 +9,7 @@ const FILES = [
   "./app.js?v=105",
   "./friends.js?v=5",
   "./member.html",
-  "./member-profile.js?v=1",
+  "./member-profile.js?v=2",
   "./community.js?v=12",
   "./app-shell.js?v=1",
   "./group-admin.js?v=2",
